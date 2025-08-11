@@ -15,4 +15,7 @@ This wiki provides detailed documentation, examples, and best practices for usin
     * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts)
 * **Iterator Concepts**
     * [Iterator Concepts](https://github.com/da380/NumericConcepts/wiki/Iterator-Concepts)
-    
+* **Range Concepts**
+    * [Range Concepts](https://github.com/da380/NumericConcepts/wiki/Range-Concepts)
+* **Function Concepts**
+    * [Function Concepts](https://github.com/da380/NumericConcepts/wiki/Function-Concepts)
