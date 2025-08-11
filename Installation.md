@@ -32,8 +32,8 @@ include(FetchContent)
 #    (Replace with the actual repository URL)
 FetchContent_Declare(
   NumericConcepts
-  GIT_REPOSITORY "[https://github.com/your-org/NumericConcepts.git](https://github.com/your-org/NumericConcepts.git)"
-  GIT_TAG        "main" # Or a specific release tag, e.g., v1.0.0
+  GIT_REPOSITORY "https://github.com/da380/NumericConcepts.git"
+  GIT_TAG        "main" 
 )
 
 # 2. Make the dependency's targets available
