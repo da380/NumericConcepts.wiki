@@ -12,5 +12,7 @@ This wiki provides detailed documentation, examples, and best practices for usin
 * **Getting Started**
     * [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
 * **Core Concepts**
-    * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts): `Integral`, `Real`, `Complex`, `SamePrecision`, etc.
+    * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts)
+* **Iterator Concepts**
+    * [Iterator Concepts](https://github.com/da380/NumericConcepts/wiki/Iterator-Concepts)
     
