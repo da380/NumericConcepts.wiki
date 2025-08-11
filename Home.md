@@ -9,8 +9,7 @@ This wiki provides detailed documentation, examples, and best practices for usin
 
 ## Table of Contents
 
-* **Getting Started**
-    * [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
+* * [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
 * **Core Concepts**
     * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts)
 * **Iterator Concepts**
