@@ -10,11 +10,7 @@ This wiki provides detailed documentation, examples, and best practices for usin
 ## Table of Contents
 
 * **Getting Started**
-    * [Installation](https://github.com/your-org/NumericConcepts/wiki/Installation)
+    * [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
 * **Core Concepts**
-    * [Core Numeric Concepts](https://github.com/your-org/NumericConcepts/wiki/Core-Numeric-Concepts): `Integral`, `Real`, `Complex`, `SamePrecision`, etc.
-    * [Iterator Concepts](https://github.com/your-org/NumericConcepts/wiki/Iterator-Concepts): Concepts for numeric iterators.
-    * [Range and View Concepts](https://github.com/your-org/NumericConcepts/wiki/Range-and-View-Concepts): Concepts for C++20 ranges and views.
-    * [Function Concepts](https://github.com/your-org/NumericConcepts/wiki/Function-Concepts): Concepts for constraining callables.
-* **Examples**
-    * [Practical Examples](https://github.com/your-org/NumericConcepts/wiki/Practical-Examples)
+    * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts): `Integral`, `Real`, `Complex`, `SamePrecision`, etc.
+    
