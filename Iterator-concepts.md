@@ -1,4 +1,4 @@
-# `Iterators.hpp`: Concepts for Numeric Iterators
+# Concepts for Numeric Iterators
 
 The `Iterators.hpp` header extends the `NumericConcepts` library by defining a suite of C++20 concepts for working with iterators. These concepts combine the standard library's iterator requirements with the numeric type concepts (from `Numeric.hpp`) to allow for powerful and type-safe constraints on functions that operate on ranges of numeric data.
 
