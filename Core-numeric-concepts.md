@@ -85,4 +85,37 @@ void usage_example() {
 }
 ```
 
+### 3. A function requiring multiple types to have the same precision
+
+```cpp
+#include "Numeric.hpp"
+#include <complex>
+
+using namespace NumericConcepts;
+
+// This function can add a double to a std::complex<double>
+// or a float to a std::complex<float>, but not a double to a std::complex<float>.
+template <RealOrComplex T1, RealOrComplex T2>
+requires SamePrecision<T1, T2>
+auto add_with_same_precision(T1 a, T2 b) {
+    return a + b;
+}
+
+void usage_example() {
+    std::complex<double> c_double(1.0, 2.0);
+    double r_double = 3.0;
+
+    std::complex<float> c_float(1.0f, 2.0f);
+    float r_float = 3.0f;
+
+    // OK: both have <double> precision
+    add_with_same_precision(c_double, r_double);
+
+    // OK: both have <float> precision
+    add_with_same_precision(c_float, r_float);
+
+    // Fails at compile-time: different underlying precision
+    // add_with_same_precision(c_double, r_float);
+}
+```
 
