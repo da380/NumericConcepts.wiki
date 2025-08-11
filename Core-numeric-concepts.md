@@ -1,60 +1,67 @@
-# Core Numeric Concepts
+# Core numeric concepts
 
-The concepts detailed on this page are the foundation of the **NumericConcepts** library. They are defined in the header `<NumericConcepts/Numeric.hpp>` and allow you to write generic functions and classes that are constrained to specific categories of numeric types at compile-time.
+The `Numeric.hpp` header provides a set of C++20 concepts within the `NumericConcepts` namespace. These concepts are designed to constrain template parameters to various numeric types, helping to write more robust, readable, and type-safe generic code.
 
 ---
 
-## Basic Concepts
+## Core Type Concepts
 
-These are the most fundamental building blocks for classifying numbers.
+These concepts categorize types into fundamental numeric groups.
 
-* `Integral<T>`: This concept is satisfied if `T` is an integral type. This includes types like `int`, `long long`, `unsigned char`, `short`, and `bool`.
+* **`Integral<T>`**: Checks if a type `T` is an integral type (e.g., `int`, `char`, `bool`, `long long`). It is an alias for `std::integral<T>`.
 
-* `Real<T>`: This concept is satisfied if `T` is a standard floating-point type. This includes `float`, `double`, and `long double`.
+* **`Real<T>`**: Confirms if `T` is a floating-point type (`float`, `double`, `long double`). It is an alias for `std::floating_point<T>`.
+    * **`Float<T>`**: A more specific concept that checks if `T` is exactly `float`.
+    * **`Double<T>`**: Checks if `T` is exactly `double`.
+    * **`LongDouble<T>`**: Checks if `T` is exactly `long double`.
 
-* `Complex<T>`: This concept is satisfied if `T` is a specialization of `std::complex`, such as `std::complex<float>` or `std::complex<double>`.
+* **`Complex<T>`**: Verifies if `T` is a specialization of `std::complex`, such as `std::complex<float>` or `std::complex<double>`.
 
 ---
 
 ## Composite Concepts
 
-These concepts combine the basic ones to provide broader, more convenient constraints.
+These concepts combine the basic type traits to create more expressive and broader constraints.
 
-* `RealOrComplex<T>`: This is satisfied if `T` is either a `Real` or a `Complex` type. It's useful for mathematical operations like calculating a magnitude, which applies to both but not to simple integers in the same way.
+* **`RealOrComplex<T>`**: A broader concept that is satisfied if `T` is either a `Real` or a `Complex` type.
 
-* `Numeric<T>`: This is the most general concept, satisfied if `T` is `Integral`, `Real`, or `Complex`. It's perfect for functions that should work with any standard number type.
+* **`Numeric<T>`**: The most general concept in this file. It is satisfied if a type `T` is `Integral`, `Real`, or `Complex`.
 
 ---
 
-## Examples
+## Utility and Meta-Concepts
 
-### Example 1: Generic `scale` Function
+This header also defines utilities for working with numeric types, particularly for handling mixed real/complex arithmetic based on precision.
 
-Let's create a function that can multiply any kind of number by an integer factor. The `Numeric` concept is a perfect fit here, as multiplication is well-defined for integers, reals, and complex numbers.
+* **`RemoveComplex<T>`**: A type alias that extracts the underlying floating-point type of a `RealOrComplex` type.
+    * If `T` is `std::complex<U>`, `RemoveComplex<T>` resolves to `U`.
+    * If `T` is already a real type, `RemoveComplex<T>` resolves to `T`.
+
+* **`SamePrecision<T, Ts...>`**: A concept that evaluates to `true` if a list of one or more `RealOrComplex` types all share the same underlying floating-point precision. This is useful for mixing types like `double` and `std::complex<double>` in operations.
+
+---
+
+## Usage Examples
+
+Here are a few examples of how these concepts can be used to constrain function templates.
+
+### 1. A function that accepts any numeric type
 
 ```cpp
-#include <NumericConcepts/NumericConcepts.hpp>
+#include "Numeric.hpp"
 #include <iostream>
-#include <complex>
 
-// This function template is constrained to only accept types that satisfy the Numeric concept.
-template<NumericConcepts::Numeric T>
-T scale_by_integer(T value, int factor) {
-    // We cast the integer factor to type T for the multiplication.
-    return value * static_cast<T>(factor);
+using namespace NumericConcepts;
+
+template <Numeric T>
+void print_numeric_value(T value) {
+    std::cout << "Numeric value: " << value << std::endl;
 }
 
-int main() {
-    // Works with an integral type
-    std::cout << "Scaling an int: " << scale_by_integer(10, 2) << std::endl;
-
-    // Works with a real type
-    std::cout << "Scaling a double: " << scale_by_integer(5.5, 3) << std::endl;
-
-    // Works with a complex type
-    std::complex<double> z(1.0, 2.0);
-    std::cout << "Scaling a complex: " << scale_by_integer(z, -1) << std::endl;
-
-    // The following line would fail to compile because std::string is not Numeric.
-    // scale_by_integer(std::string("hello"), 2);
+void usage_example() {
+    print_numeric_value(42);                  // OK: int is Integral
+    print_numeric_value(3.14f);               // OK: float is Real
+    print_numeric_value(std::complex(1.0, 2.0)); // OK: std::complex<double> is Complex
+    // print_numeric_value("hello");          // Fails: const char* is not Numeric
 }
+
