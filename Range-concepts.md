@@ -1,4 +1,4 @@
-# `Ranges.hpp`: Concepts for Numeric Ranges
+# Concepts for Numeric Ranges
 
 The `Ranges.hpp` header file introduces a set of C++20 concepts designed to work with the C++20 Ranges library. These concepts, defined in the `NumericConcepts` namespace, allow you to constrain function templates to accept only ranges (and views) that contain specific kinds of numeric elements. This is the modern C++ alternative to constraining pairs of iterators.
 
