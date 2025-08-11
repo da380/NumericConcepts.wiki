@@ -64,4 +64,25 @@ void usage_example() {
     print_numeric_value(std::complex(1.0, 2.0)); // OK: std::complex<double> is Complex
     // print_numeric_value("hello");          // Fails: const char* is not Numeric
 }
+```
+
+### 2. A function that operates only on real (floating point) numbers:
+
+```cpp
+#include "Numeric.hpp"
+#include <cmath>
+
+using namespace NumericConcepts;
+
+template <Real T>
+T square_root(T value) {
+    return std::sqrt(value);
+}
+
+void usage_example() {
+    auto val1 = square_root(9.0);   // OK: double is Real
+    // auto val2 = square_root(9);  // Fails: int is not Real
+}
+```
+
 
