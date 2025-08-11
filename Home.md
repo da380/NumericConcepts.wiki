@@ -9,12 +9,8 @@ This wiki provides detailed documentation, examples, and best practices for usin
 
 ## Table of Contents
 
-* * [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
-* **Core Concepts**
-    * [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts)
-* **Iterator Concepts**
-    * [Iterator Concepts](https://github.com/da380/NumericConcepts/wiki/Iterator-Concepts)
-* **Range Concepts**
-    * [Range Concepts](https://github.com/da380/NumericConcepts/wiki/Range-Concepts)
-* **Function Concepts**
-    * [Function Concepts](https://github.com/da380/NumericConcepts/wiki/Function-Concepts)
+* [Installation](https://github.com/da380/NumericConcepts/wiki/Installation)
+* [Core Numeric Concepts](https://github.com/da380/NumericConcepts/wiki/Core-Numeric-Concepts)
+* [Iterator Concepts](https://github.com/da380/NumericConcepts/wiki/Iterator-Concepts)
+* [Range Concepts](https://github.com/da380/NumericConcepts/wiki/Range-Concepts)
+* [Function Concepts](https://github.com/da380/NumericConcepts/wiki/Function-Concepts)
